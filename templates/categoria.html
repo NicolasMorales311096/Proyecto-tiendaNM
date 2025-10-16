@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="mb-3 text-center">{{ categoria.nombre }}</h1>
+<div class="text-center mb-3">
+  <a href="/" class="btn btn-outline-secondary">Volver al inicio</a>
+</div>
+<div class="row g-3">
+  {% for p in productos %}
+  <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+    <div class="card h-100">
+      {% if p.imagen %}
+      <img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ p.nombre }}</h5>
+        <p class="card-text fw-bold text-success">${{ p.precio }}</p>
+        <a href="{% url 'detalle_producto' p.slug %}" class="btn btn-primary w-100">Ver detalle</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No hay productos en esta categoría.</p>
+  {% endfor %}
+</div>
+{% endblock %}
