@@ -1,22 +1,38 @@
 {% extends "base.html" %}
+
+{% block hero %}
+  <div class="row align-items-center">
+    <div class="col text-center text-md-start">
+      <h1 class="display-6 fw-bold mb-1">Todas las Poleras y más</h1>
+      <p class="text-secondary mb-0">Explora productos por categoría o mira los destacados.</p>
+    </div>
+  </div>
+{% endblock %}
+
 {% block contenido %}
-<h1 class="mb-3 text-center">Todas las Poleras</h1>
 <div class="row g-3">
   {% for p in productos %}
-  <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+  <div class="col-6 col-sm-6 col-md-4 col-lg-3">
     <div class="card h-100">
       {% if p.imagen %}
       <img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}">
       {% endif %}
-      <div class="card-body">
-        <h5 class="card-title">{{ p.nombre }}</h5>
-        <p class="card-text fw-bold text-success">${{ p.precio }}</p>
-        <a href="{% url 'detalle_producto' p.slug %}" class="btn btn-primary w-100">Ver detalle</a>
+      <div class="card-body d-flex flex-column">
+        <h6 class="card-title mb-1">{{ p.nombre }}</h6>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="price">${{ p.precio }}</span>
+          {% if p.stock > 0 %}
+            <span class="badge badge-stock">Stock: {{ p.stock }}</span>
+          {% else %}
+            <span class="badge badge-out">Agotado</span>
+          {% endif %}
+        </div>
+        <a href="{% url 'detalle_producto' p.slug %}" class="btn btn-primary mt-auto">Ver detalle</a>
       </div>
     </div>
   </div>
   {% empty %}
-  <p>No hay productos disponibles.</p>
+    <p>No hay productos disponibles.</p>
   {% endfor %}
 </div>
 {% endblock %}
