@@ -1,0 +1,58 @@
+/* --- Tienda NM --- */
+:root{
+  --nm-black: #0b0b0b;
+  --nm-white: #ffffff;
+  --nm-gray: #efefef;
+}
+
+body{
+  background: #f7f7f8;
+}
+
+.navbar-brand img{
+  background: var(--nm-white);
+  padding: 2px;
+}
+
+.nm-hero{
+  background: linear-gradient(180deg, #111 0%, #1a1a1a 100%);
+  color: var(--nm-white);
+  border-bottom: 1px solid #222;
+}
+
+/* Cards de productos */
+.card{
+  border: 1px solid #eaeaea;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  background: #fff;
+}
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  border-color: #ddd;
+}
+.card .price{
+  font-weight: 700;
+}
+
+/* Badges */
+.badge-stock{
+  background: #e8f7ee;
+  color: #1a7f3b;
+  border: 1px solid #bfe6cc;
+}
+.badge-out{
+  background: #fde8e8;
+  color: #b42318;
+  border: 1px solid #f7c6c6;
+}
+
+/* Botones */
+.btn-primary{
+  background-color: #111;
+  border-color: #111;
+}
+.btn-primary:hover{
+  background-color: #000;
+  border-color: #000;
+}
